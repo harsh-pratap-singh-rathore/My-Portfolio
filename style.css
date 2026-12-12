@@ -267,7 +267,7 @@ body.disable-custom-cursor .custom-cursor {
   height: 55vw;
   bottom: 2%;
   right: 6%;
-  background: radial-gradient(circle at 50% 50%, rgba(158, 26, 43, 0.16) 0%, rgba(232, 228, 219, 0.36) 50%, transparent 76%);
+  background: radial-gradient(circle at 50% 50%, rgba(232, 228, 219, 0.65) 0%, rgba(13, 13, 13, 0.04) 55%, transparent 76%);
   animation: smokeDriftTwo 10s ease-in-out infinite alternate;
 }
 
@@ -276,7 +276,7 @@ body.disable-custom-cursor .custom-cursor {
   height: 48vw;
   top: 26%;
   left: 11%;
-  background: radial-gradient(ellipse at 50% 50%, rgba(245, 244, 240, 0.75) 0%, rgba(158, 26, 43, 0.08) 52%, transparent 76%);
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(232, 228, 219, 0.35) 52%, transparent 76%);
   animation: smokeDriftThree 7.5s ease-in-out infinite alternate;
 }
 
@@ -498,16 +498,16 @@ body.disable-custom-cursor .custom-cursor {
   }
 }
 
-/* 2-Color Shaded Mixup + Stroke Look (Charcoal #0d0d0d <-> Crimson #9e1a2b) */
+/* 2D Shaded 2-Color Mixup + Crisp Stroke Look (Charcoal #0d0d0d + Warm Cream #f5f4f0) */
 .split-half {
   display: inline-block;
-  background: linear-gradient(125deg, #0d0d0d 0%, #26090e 36%, #9e1a2b 72%, #0d0d0d 100%);
+  background: linear-gradient(135deg, #0d0d0d 0%, #0d0d0d 46%, #3f3f44 58%, #0d0d0d 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1.5px rgba(13, 13, 13, 0.85);
-  filter: drop-shadow(0 12px 26px rgba(158, 26, 43, 0.16)) drop-shadow(0 4px 12px rgba(13, 13, 13, 0.14));
+  -webkit-text-stroke: 2px #0d0d0d;
+  filter: drop-shadow(4px 4px 0px rgba(13, 13, 13, 0.20));
   will-change: transform, opacity, filter;
   transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1),
@@ -516,10 +516,11 @@ body.disable-custom-cursor .custom-cursor {
 }
 
 .intro-brand-sub .split-half {
-  background: linear-gradient(125deg, #9e1a2b 0%, #440d15 42%, #0d0d0d 78%, #9e1a2b 100%);
+  background: linear-gradient(135deg, #f5f4f0 0%, #e8e4db 52%, #d4cfc4 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-stroke: 1.5px rgba(158, 26, 43, 0.72);
+  -webkit-text-stroke: 2.5px #0d0d0d;
+  filter: drop-shadow(4px 4px 0px #0d0d0d);
 }
 
 @media (max-width: 768px) {
@@ -534,9 +535,14 @@ body.disable-custom-cursor .custom-cursor {
     margin-top: 6px;
   }
 
-  .split-half,
+  .split-half {
+    -webkit-text-stroke: 1.2px #0d0d0d;
+    filter: drop-shadow(3px 3px 0px rgba(13, 13, 13, 0.20));
+  }
+
   .intro-brand-sub .split-half {
-    -webkit-text-stroke: 1px rgba(13, 13, 13, 0.75);
+    -webkit-text-stroke: 1.8px #0d0d0d;
+    filter: drop-shadow(3px 3px 0px #0d0d0d);
   }
 }
 
@@ -544,14 +550,14 @@ body.disable-custom-cursor .custom-cursor {
 .split-fade .split-left {
   transform: translate3d(-115px, 0, 70px) scale(1.06);
   opacity: 0;
-  filter: blur(18px) drop-shadow(0 0 28px rgba(158, 26, 43, 0.22));
+  filter: blur(18px) drop-shadow(0 0 22px rgba(13, 13, 13, 0.14));
   letter-spacing: 0.12em;
 }
 
 .split-fade .split-right {
   transform: translate3d(115px, 0, 70px) scale(1.06);
   opacity: 0;
-  filter: blur(18px) drop-shadow(0 0 28px rgba(158, 26, 43, 0.22));
+  filter: blur(18px) drop-shadow(0 0 22px rgba(13, 13, 13, 0.14));
   letter-spacing: 0.12em;
 }
 

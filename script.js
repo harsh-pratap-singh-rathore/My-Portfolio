@@ -27,14 +27,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let isIntroFinished = false;
 
   // Session Caching for Instant Return Visits
-  const hasVisitedSession = sessionStorage.getItem('hr_portfolio_theme_cloudy_v1');
+  const hasVisitedSession = sessionStorage.getItem('hr_portfolio_theme_cloudy_v2');
   if (hasVisitedSession) {
     setTimeout(() => {
       skipIntro();
     }, 40);
   } else {
     try {
-      sessionStorage.setItem('hr_portfolio_theme_cloudy_v1', 'true');
+      sessionStorage.setItem('hr_portfolio_theme_cloudy_v2', 'true');
     } catch (e) {}
   }
 
