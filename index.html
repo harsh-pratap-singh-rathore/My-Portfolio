@@ -41,20 +41,28 @@
 
   <!-- ─────────────── CINEMATIC INTRO SCENE ─────────────── -->
   <div id="intro-scene" class="intro-active">
-    <div class="intro-noise-overlay"></div>
-    <div class="intro-vignette"></div>
+    <div class="intro-smoke-backdrop" aria-hidden="true">
+      <div class="smoke-cloud smoke-cloud-1"></div>
+      <div class="smoke-cloud smoke-cloud-2"></div>
+      <div class="smoke-cloud smoke-cloud-3"></div>
+    </div>
+    <div class="intro-noise-overlay" aria-hidden="true"></div>
+    <div class="intro-vignette" aria-hidden="true"></div>
 
     <!-- Premium Skip Button -->
     <button id="skip-intro-btn" class="skip-intro-btn" aria-label="Skip Intro">[ SKIP INTRO // ]</button>
 
-    <!-- Watermark layer revealed during impact transition -->
+    <!-- Subtle smoky depth watermark -->
     <div class="bg-depth-watermark" id="intro-watermark">HARSH</div>
 
     <div class="intro-stage">
       <div class="intro-brand-container">
-        <!-- Spelled out letter-by-letter dynamically -->
-        <h1 class="intro-brand-main" id="intro-brand-first"></h1>
-        <h1 class="intro-brand-sub" id="intro-brand-second">RATHORE</h1>
+        <h1 class="intro-brand-main" id="intro-brand-first" aria-label="HARSH">
+          <span class="split-half split-left">HAR</span><span class="split-half split-right">SH</span>
+        </h1>
+        <h1 class="intro-brand-sub" id="intro-brand-second" aria-label="RATHORE">
+          <span class="split-half split-left">RATH</span><span class="split-half split-right">ORE</span>
+        </h1>
       </div>
     </div>
 

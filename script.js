@@ -20,27 +20,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const cursorRing    = document.querySelector('.cursor-ring');
   const lensFlare     = document.querySelector('.lens-flare');
 
-  // Spelling details
-  const nameToSpell   = "HARSH";
-  const nameLength    = nameToSpell.length;
-
-  // Timing variables (Cinematic snappier intro with accelerated fluidity)
-  const letterIntervalMs = 130;
-  let letterTimeout   = null;
+  // Timing variables (Smoky 3D depth emergence + split-fade sequence)
   let counterTimer    = null;
   let impactTimeouts  = [];
   let startTimeout    = null;
   let isIntroFinished = false;
 
   // Session Caching for Instant Return Visits
-  const hasVisitedSession = sessionStorage.getItem('hr_portfolio_visited');
+  const hasVisitedSession = sessionStorage.getItem('hr_portfolio_smoky_intro_v1');
   if (hasVisitedSession) {
     setTimeout(() => {
       skipIntro();
     }, 40);
   } else {
     try {
-      sessionStorage.setItem('hr_portfolio_visited', 'true');
+      sessionStorage.setItem('hr_portfolio_smoky_intro_v1', 'true');
     } catch (e) {}
   }
 
@@ -54,36 +48,21 @@ document.addEventListener('DOMContentLoaded', () => {
   let startTypingAnimation = () => {};
   let refreshNavCapsule = () => {};
 
-  // ── 1. Spells out 'HARSH' letter-by-letter ────────
-  let currentLetterIdx = 0;
-
-  function revealNextLetter() {
+  // ── 1. Smoky 3D Depth Entrance ('HARSH' from behind, then 'RATHORE' below) ──
+  function startSmokyEntrance() {
     if (isIntroFinished) return;
-    if (currentLetterIdx < nameLength) {
-      currentLetterIdx++;
-      const currentString = nameToSpell.substring(0, currentLetterIdx);
+    if (brandFirst) brandFirst.classList.add('emerge-active');
+    if (watermark) watermark.classList.add('watermark-revealed');
 
-      if (brandFirst) {
-        brandFirst.textContent = currentString;
-
-        if (typeof brandFirst.animate === 'function') {
-          brandFirst.animate([
-            { filter: 'blur(4px)', transform: 'translate3d(0, 14px, 0) scale(0.97)', opacity: 0 },
-            { filter: 'blur(0px)', transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
-          ], {
-            duration: 320,
-            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-            fill: 'forwards'
-          });
-        }
+    impactTimeouts.push(setTimeout(() => {
+      if (!isIntroFinished && brandSecond) {
+        brandSecond.classList.add('rise-active');
       }
-
-      letterTimeout = setTimeout(revealNextLetter, letterIntervalMs);
-    }
+    }, 320));
   }
 
-  // ── 2. Cinematic Loading Counter 00 -> 100% via requestAnimationFrame (Snappy 1.25s) ──
-  const counterDurationMs = 1250;
+  // ── 2. Cinematic Loading Counter 00 -> 100% via requestAnimationFrame ──
+  const counterDurationMs = 1550;
   let startTimestamp = null;
 
   function runCounter(timestamp) {
@@ -92,7 +71,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const elapsed = timestamp - startTimestamp;
 
     const linearProgress = Math.min(elapsed / counterDurationMs, 1);
-    // Smooth quadratic ease-out for natural deceleration
     const easedProgress = linearProgress * (2 - linearProgress);
     const currentCount = Math.min(100, Math.floor(easedProgress * 100));
 
@@ -110,9 +88,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Start sequence immediately
   startTimeout = setTimeout(() => {
-    revealNextLetter();
+    startSmokyEntrance();
     counterTimer = requestAnimationFrame(runCounter);
-  }, 60);
+  }, 80);
 
   // ── 3. Skip Intro Action (Instant & Smooth) ────────
   function skipIntro() {
@@ -120,7 +98,6 @@ document.addEventListener('DOMContentLoaded', () => {
     isIntroFinished = true;
 
     // Clear all active timers
-    clearTimeout(letterTimeout);
     if (counterTimer) cancelAnimationFrame(counterTimer);
     clearTimeout(startTimeout);
     impactTimeouts.forEach(t => clearTimeout(t));
@@ -145,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (introScene) {
         introScene.style.display = 'none';
       }
-    }, 800);
+    }, 850);
   }
 
   if (skipBtn) {
@@ -162,21 +139,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ── 4. Climax Impact Transition at 100% (Snappy & Fluid) ────────────
+  // ── 4. Split-Fade Smoky Exit (HAR -> left, SH -> right | RATH -> left, ORE -> right) ──
   function triggerCinematicImpact() {
     if (isIntroFinished) return;
-    document.body.classList.add('flash-active', 'shake-active');
 
-    if (brandFirst) brandFirst.classList.add('brand-zoom-out');
-    if (watermark) watermark.classList.add('watermark-revealed');
-
-    impactTimeouts.push(setTimeout(() => {
-      document.body.classList.remove('shake-active');
-    }, 180));
-
-    impactTimeouts.push(setTimeout(() => {
-      if (brandSecond) brandSecond.classList.add('rise-active');
-    }, 60));
+    if (brandFirst) brandFirst.classList.add('split-fade');
+    if (brandSecond) brandSecond.classList.add('split-fade');
 
     impactTimeouts.push(setTimeout(() => {
       if (introScene) introScene.classList.add('exit-aperture');
@@ -196,8 +164,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       impactTimeouts.push(setTimeout(() => {
         if (introScene) introScene.style.display = 'none';
-      }, 500));
-    }, 320));
+      }, 950));
+    }, 520));
   }
 
   // ── 5. Hero Typing Animation (Full-Stack & MERN Stack Phrasing) ──
